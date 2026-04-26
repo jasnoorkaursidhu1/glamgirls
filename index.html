@@ -1,0 +1,174 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>GlamGirls – Style that defines you</title>
+  <meta name="description" content="GlamGirls – A modern feminine clothing brand. Shop dresses, tops and accessories." />
+  <link rel="stylesheet" href="style.css" />
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700&family=Playfair+Display:ital,wght@0,400;0,600;0,700;1,400&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" />
+</head>
+<body>
+
+  <!-- NAVBAR -->
+  <nav class="navbar" id="navbar">
+    <div class="nav-container">
+      <a href="index.html" class="logo">GLAMGIRLS</a>
+      <ul class="nav-links" id="navLinks">
+        <li><a href="index.html" class="active">Home</a></li>
+        <li><a href="shop.html">Shop</a></li>
+        <li><a href="#about">About</a></li>
+        <li><a href="#contact">Contact</a></li>
+      </ul>
+      <div class="nav-icons">
+        <a href="shop.html" title="Shop"><i class="fas fa-search"></i></a>
+        <a href="login.html" id="accountIcon" title="Account"><i class="fas fa-user"></i></a>
+        <a href="shop.html" class="cart-icon" title="Cart">
+          <i class="fas fa-shopping-bag"></i>
+          <span class="cart-badge" id="cartBadge">0</span>
+        </a>
+        <button class="hamburger" id="hamburger" aria-label="Menu">
+          <i class="fas fa-bars"></i>
+        </button>
+      </div>
+    </div>
+  </nav>
+
+  <!-- HERO -->
+  <section class="hero">
+    <div class="hero-overlay"></div>
+    <div class="hero-content">
+      <p class="hero-sub">New Collection 2026</p>
+      <h1 class="hero-title">GlamGirls</h1>
+      <p class="hero-tagline">Style that defines you</p>
+      <div class="hero-btns">
+        <a href="shop.html" class="btn btn-dark">Shop Collection</a>
+        <a href="#featured" class="btn btn-outline-light">Explore</a>
+      </div>
+    </div>
+    <div class="hero-scroll-indicator">
+      <i class="fas fa-chevron-down"></i>
+    </div>
+  </section>
+
+  <!-- FEATURED PRODUCTS -->
+  <section class="section" id="featured">
+    <div class="container">
+      <div class="section-header">
+        <div>
+          <h2 class="section-title">The Essentials</h2>
+          <p class="section-sub">Hand-picked favorites for your wardrobe</p>
+        </div>
+        <a href="shop.html" class="view-all">View All <i class="fas fa-arrow-right"></i></a>
+      </div>
+
+      <div class="products-grid" id="featuredGrid">
+        <!-- JS will inject cards here -->
+      </div>
+    </div>
+  </section>
+
+  <!-- BRAND VALUES STRIP -->
+  <section class="values-strip">
+    <div class="container">
+      <div class="values-grid">
+        <div class="value-item">
+          <i class="fas fa-leaf"></i>
+          <h4>Quality Materials</h4>
+          <p>Sustainably sourced, luxuriously crafted.</p>
+        </div>
+        <div class="value-item">
+          <i class="fas fa-shipping-fast"></i>
+          <h4>Free Shipping</h4>
+          <p>On all orders over $100. Worldwide.</p>
+        </div>
+        <div class="value-item">
+          <i class="fas fa-undo"></i>
+          <h4>Easy Returns</h4>
+          <p>30-day hassle-free return policy.</p>
+        </div>
+        <div class="value-item">
+          <i class="fas fa-lock"></i>
+          <h4>Secure Checkout</h4>
+          <p>Your data is always safe with us.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CATEGORIES BANNER -->
+  <section class="section" id="about">
+    <div class="container">
+      <h2 class="section-title text-center">Shop by Category</h2>
+      <div class="category-grid">
+        <a href="shop.html?cat=dresses" class="cat-card" style="background-image: url('https://images.unsplash.com/photo-1595777457583-95e059d581b8?q=80&w=800&auto=format&fit=crop')">
+          <div class="cat-overlay"><h3>Dresses</h3></div>
+        </a>
+        <a href="shop.html?cat=tops" class="cat-card" style="background-image: url('https://images.unsplash.com/photo-1598033129183-c4f50c7176c8?q=80&w=800&auto=format&fit=crop')">
+          <div class="cat-overlay"><h3>Tops</h3></div>
+        </a>
+        <a href="shop.html?cat=accessories" class="cat-card" style="background-image: url('https://images.unsplash.com/photo-1599643478518-a784e5dc4c8f?q=80&w=800&auto=format&fit=crop')">
+          <div class="cat-overlay"><h3>Accessories</h3></div>
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer class="footer" id="contact">
+    <div class="container">
+      <div class="footer-grid">
+        <div class="footer-brand">
+          <h3 class="logo">GLAMGIRLS</h3>
+          <p>Feminine fashion for the modern woman. Style that defines you.</p>
+          <div class="social-links">
+            <a href="#" aria-label="Instagram"><i class="fab fa-instagram"></i></a>
+            <a href="#" aria-label="Facebook"><i class="fab fa-facebook"></i></a>
+            <a href="#" aria-label="Pinterest"><i class="fab fa-pinterest"></i></a>
+            <a href="#" aria-label="TikTok"><i class="fab fa-tiktok"></i></a>
+          </div>
+        </div>
+        <div class="footer-col">
+          <h4>Quick Links</h4>
+          <ul>
+            <li><a href="index.html">Home</a></li>
+            <li><a href="shop.html">Shop All</a></li>
+            <li><a href="login.html">My Account</a></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <h4>Help</h4>
+          <ul>
+            <li><a href="#">Shipping Info</a></li>
+            <li><a href="#">Returns</a></li>
+            <li><a href="#">FAQs</a></li>
+            <li><a href="#">Privacy Policy</a></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <h4>Newsletter</h4>
+          <p style="font-size:0.85rem;color:#999;margin-bottom:12px;">Get exclusive offers & style tips.</p>
+          <form class="newsletter-form" onsubmit="subscribeNewsletter(event)">
+            <input type="email" placeholder="Your email address" required />
+            <button type="submit">Join</button>
+          </form>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <p>&copy; 2026 GlamGirls. All rights reserved.</p>
+      </div>
+    </div>
+  </footer>
+
+  <script src="app.js"></script>
+  <script>
+    // Render featured products on home page
+    const featured = products.filter(p => p.featured).slice(0, 4);
+    const grid = document.getElementById('featuredGrid');
+    if (grid) {
+      grid.innerHTML = featured.map(p => renderProductCard(p)).join('');
+    }
+  </script>
+</body>
+</html>

@@ -1,0 +1,204 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Shop – GlamGirls</title>
+  <meta name="description" content="Browse the full GlamGirls collection — dresses, tops, and accessories." />
+  <link rel="stylesheet" href="style.css" />
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700&family=Playfair+Display:ital,wght@0,400;0,600;0,700;1,400&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" />
+</head>
+<body>
+
+  <!-- NAVBAR -->
+  <nav class="navbar" id="navbar">
+    <div class="nav-container">
+      <a href="index.html" class="logo">GLAMGIRLS</a>
+      <ul class="nav-links" id="navLinks">
+        <li><a href="index.html">Home</a></li>
+        <li><a href="shop.html" class="active">Shop</a></li>
+        <li><a href="index.html#about">About</a></li>
+        <li><a href="index.html#contact">Contact</a></li>
+      </ul>
+      <div class="nav-icons">
+        <a href="login.html" id="accountIcon" title="Account"><i class="fas fa-user"></i></a>
+        <a href="#" class="cart-icon" id="cartToggle" title="Cart">
+          <i class="fas fa-shopping-bag"></i>
+          <span class="cart-badge" id="cartBadge">0</span>
+        </a>
+        <button class="hamburger" id="hamburger" aria-label="Menu">
+          <i class="fas fa-bars"></i>
+        </button>
+      </div>
+    </div>
+  </nav>
+
+  <!-- CART SIDEBAR -->
+  <div class="cart-sidebar" id="cartSidebar">
+    <div class="cart-sidebar-header">
+      <h3>Shopping Cart</h3>
+      <button onclick="closeCart()" class="close-cart"><i class="fas fa-times"></i></button>
+    </div>
+    <div class="cart-items" id="cartItems"></div>
+    <div class="cart-footer" id="cartFooter"></div>
+  </div>
+  <div class="cart-backdrop" id="cartBackdrop" onclick="closeCart()"></div>
+
+  <!-- SHOP HEADER -->
+  <div class="page-header">
+    <div class="container">
+      <h1>Shop All</h1>
+      <p>Explore our full collection</p>
+    </div>
+  </div>
+
+  <!-- SHOP BODY -->
+  <section class="section">
+    <div class="container shop-layout">
+
+      <!-- Sidebar Filters -->
+      <aside class="filter-sidebar">
+        <h3 class="filter-title">Filters</h3>
+
+        <div class="filter-group">
+          <h4>Category</h4>
+          <label class="filter-label"><input type="radio" name="cat" value="" checked onchange="applyFilters()"> All</label>
+          <label class="filter-label"><input type="radio" name="cat" value="dresses" onchange="applyFilters()"> Dresses</label>
+          <label class="filter-label"><input type="radio" name="cat" value="tops" onchange="applyFilters()"> Tops</label>
+          <label class="filter-label"><input type="radio" name="cat" value="accessories" onchange="applyFilters()"> Accessories</label>
+        </div>
+
+        <div class="filter-group">
+          <h4>Price Range</h4>
+          <div class="price-range">
+            <span>$<span id="priceVal">200</span></span>
+          </div>
+          <input type="range" min="0" max="200" value="200" id="priceRange" oninput="updatePrice(this.value)" onchange="applyFilters()" />
+        </div>
+
+        <button class="btn btn-outline-dark" onclick="resetFilters()" style="width:100%;margin-top:10px;">Reset Filters</button>
+      </aside>
+
+      <!-- Main -->
+      <div class="shop-main">
+        <!-- Search + Sort -->
+        <div class="shop-toolbar">
+          <div class="search-bar">
+            <input type="text" id="searchInput" placeholder="Search products..." oninput="applyFilters()" />
+            <i class="fas fa-search"></i>
+          </div>
+          <select id="sortSelect" onchange="applyFilters()" class="sort-select">
+            <option value="">Sort By</option>
+            <option value="low">Price: Low to High</option>
+            <option value="high">Price: High to Low</option>
+            <option value="name">Name A–Z</option>
+          </select>
+        </div>
+
+        <!-- Category Pills -->
+        <div class="category-pills">
+          <button class="pill active" onclick="setPill(this, '')">All</button>
+          <button class="pill" onclick="setPill(this, 'dresses')">Dresses</button>
+          <button class="pill" onclick="setPill(this, 'tops')">Tops</button>
+          <button class="pill" onclick="setPill(this, 'accessories')">Accessories</button>
+        </div>
+
+        <p id="resultCount" class="result-count"></p>
+
+        <div class="products-grid" id="shopGrid"></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer class="footer">
+    <div class="container">
+      <div class="footer-bottom">
+        <p>&copy; 2026 GlamGirls. All rights reserved.</p>
+        <div class="social-links">
+          <a href="#"><i class="fab fa-instagram"></i></a>
+          <a href="#"><i class="fab fa-facebook"></i></a>
+          <a href="#"><i class="fab fa-pinterest"></i></a>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <!-- TOAST -->
+  <div class="toast" id="toast"></div>
+
+  <script src="app.js"></script>
+  <script>
+    let activeCategory = new URLSearchParams(window.location.search).get('cat') || '';
+    let maxPrice = 200;
+
+    function setPill(btn, cat) {
+      document.querySelectorAll('.pill').forEach(p => p.classList.remove('active'));
+      btn.classList.add('active');
+      // also sync radio
+      document.querySelectorAll('input[name="cat"]').forEach(r => { r.checked = r.value === cat; });
+      activeCategory = cat;
+      applyFilters();
+    }
+
+    function updatePrice(val) {
+      maxPrice = parseInt(val);
+      document.getElementById('priceVal').textContent = val;
+    }
+
+    function applyFilters() {
+      const catRadio = document.querySelector('input[name="cat"]:checked');
+      const cat = catRadio ? catRadio.value : activeCategory;
+      const search = document.getElementById('searchInput').value.toLowerCase();
+      const sort = document.getElementById('sortSelect').value;
+
+      let filtered = products.filter(p => {
+        const matchCat = !cat || p.category === cat;
+        const matchPrice = p.price <= maxPrice;
+        const matchSearch = p.name.toLowerCase().includes(search) || p.description.toLowerCase().includes(search);
+        return matchCat && matchPrice && matchSearch;
+      });
+
+      if (sort === 'low') filtered.sort((a, b) => a.price - b.price);
+      if (sort === 'high') filtered.sort((a, b) => b.price - a.price);
+      if (sort === 'name') filtered.sort((a, b) => a.name.localeCompare(b.name));
+
+      document.getElementById('resultCount').textContent = `${filtered.length} product${filtered.length !== 1 ? 's' : ''} found`;
+      document.getElementById('shopGrid').innerHTML = filtered.length
+        ? filtered.map(p => renderProductCard(p)).join('')
+        : '<p class="no-results">No products match your filters.</p>';
+    }
+
+    function resetFilters() {
+      document.querySelectorAll('input[name="cat"]')[0].checked = true;
+      document.getElementById('priceRange').value = 200;
+      document.getElementById('priceVal').textContent = 200;
+      document.getElementById('searchInput').value = '';
+      document.getElementById('sortSelect').value = '';
+      document.querySelectorAll('.pill').forEach((p, i) => p.classList.toggle('active', i === 0));
+      activeCategory = '';
+      maxPrice = 200;
+      applyFilters();
+    }
+
+    // Cart toggle
+    document.getElementById('cartToggle').addEventListener('click', e => {
+      e.preventDefault();
+      openCart();
+    });
+
+    applyFilters();
+
+    // Set pill from URL param
+    if (activeCategory) {
+      document.querySelectorAll('.pill').forEach(p => {
+        if (p.textContent.toLowerCase() === activeCategory) {
+          p.classList.add('active');
+          document.querySelectorAll('.pill')[0].classList.remove('active');
+        }
+      });
+    }
+  </script>
+</body>
+</html>
